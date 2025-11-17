@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daily Expense Tracker</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      padding: 20px
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .1)
+    }
+
+    #img1 {
+      height: 200px;
+      width: 350px;
+      border-radius: 8px;
+      object-fit: cover
+    }
+
+    h1 {
+      text-align: center;
+      color: #eae5e5;
+      
+    }
+
+    input,
+    button,
+    select {
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px
+    }
+
+    input,
+    button {
+      width: 100%
+    }
+
+    button {
+      background: #2563eb;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer
+    }
+
+    button:hover {
+      background: #1e40af
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f0f4f8;
+      border-radius: 10px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+      border: 1px solid #ccc
+    }
+
+    .warning {
+      color: #dc2626;
+      font-weight: bold;
+      margin-top: 10px
+    }
+
+    .small-box {
+      display: inline-block;
+      background: #fff;
+      border: 2px solid #2563eb;
+      border-radius: 10px;
+      padding: 10px 20px;
+      text-align: center;
+      font-weight: bold;
+      color: #2563eb;
+      cursor: pointer;
+      transition: all .3s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .1);
+      margin: 10px
+    }
+
+    .small-box:hover {
+      background: #2563eb;
+      color: #fff;
+      transform: scale(1.05)
+    }
+
+    .small-box-container {
+      text-align: center;
+      margin-top: 15px
+    }
+
+    #calendarSection {
+      display: none;
+      margin-top: 20px
+    }
+
+    #closeBtn {
+      display: block;
+      margin: 10px auto;
+      padding: 6px 12px;
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      width: fit-content
+    }
+
+    #closeBtn:hover {
+      background: #b91c1c
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-top: 15px
+    }
+
+    .day-name {
+      text-align: center;
+      font-weight: bold;
+      color: #334155;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: 6px
+    }
+
+    .day-box {
+      text-align: center;
+      padding: 8px;
+      border-radius: 10px;
+      min-height: 60px;
+      background: #f3f4f6;
+      font-size: 14px;
+      font-weight: bold
+    }
+
+    .green {
+      background: #dcfce7;
+      color: #166534
+    }
+
+    .red {
+      background: #fee2e2;
+      color: #991b1b
+    }
+
+    .neutral {
+      background: #f3f4f6;
+      color: #444
+    }
+
+    #monthSummary {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f9fafb;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      text-align: center;
+      display: none;
+      transition: .3s
+    }
+
+    .stats-image {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-top: 15px;
+      color: #d1d5db;
+      
+    }
+
+    @media (max-width:700px) {
+      .stats-image {
+        flex-direction: column;
+        align-items: center
+      }
+
+      #img1 {
+        width: 100%;
+        height: auto;
+        margin-top: 10px
+      }
+    }
+
+    .inline-msg {
+      height: 20px;
+      font-weight: 600;
+      margin-bottom: 6px
+    }
+  </style>
+</head>
+
+<body background="./image/backg2.jpg">
+  <div class="container">
+    <h1><u>💰Daily Expense Tracker</u></h1>
+    <div class="inline-msg" id="welcome"></div>
+
+    <input id="expense" type="number" placeholder="Enter today’s expense (₹)" />
+    <button onclick="addExpense()">Add Expense</button>
+
+    <div class="stats-image">
+      <div style="flex:1">
+        <p><strong>Total Days Tracked:</strong> <span id="daysCount">0</span></p>
+        <p><strong>Total Expense:</strong> ₹<span id="totalExpense">0</span></p>
+        <p><strong>Average Expense:</strong> ₹<span id="avgExpense">0</span></p>
+        <p><strong>Today’s Expense:</strong> ₹<span id="todayExpense">0</span></p>
+        <p id="alertMessage" class="warning"></p>
+        <button onclick="logout()"
+          style="background:#dc2626;color:white;border:none;padding:8px 15px;border-radius:8px;cursor:pointer;margin-top:10px">Logout</button>
+      </div>
+
+      <div style="flex-shrink:0;margin-left:20px">
+        <img id="img1" src="./image/expense img.png" alt="Expense image" />
+      </div>
+    </div>
+
+    <div class="small-box-container">
+      <div class="small-box" onclick="resultbox()">📈 Month wise</div>
+      <div class="small-box" onclick="toggleCalendar()">📅 Show Calendar</div>
+    </div>
+
+    <div class="result" id="results" style="display:none">
+      <div class="month-selector">
+        <label for="monthSelect"><strong>Select Month:</strong></label>
+        <select id="monthSelect" onchange="filterByMonth()">
+          <option value="0">January</option>
+          <option value="1">February</option>
+          <option value="2">March</option>
+          <option value="3">April</option>
+          <option value="4">May</option>
+          <option value="5">June</option>
+          <option value="6">July</option>
+          <option value="7">August</option>
+          <option value="8">September</option>
+          <option value="9">October</option>
+          <option value="10">November</option>
+          <option value="11">December</option>
+        </select>
+
+        <div id="monthSummary">
+          <p><strong>Selected Month:</strong> <span id="monthName"></span></p>
+          <p><strong><span id="mth_name"></span> Total Expense:</strong> ₹<span id="monthTotal">0</span></p>
+          <p><strong><span id="mt_name"></span> Average Expense:</strong> ₹<span id="monthAvg">0</span></p>
+        </div>
+      </div>
+      <button id="closeBtn" onclick="resultbox()">Close Month Summary</button>
+    </div>
+
+    <div id="calendarSection">
+      <h3 style="text-align:center"><span id="m_name"></span> Month Expense Calendar</h3>
+      <div id="calendarGrid" class="calendar-grid"></div>
+      <button id="closeBtn" onclick="toggleCalendar()">Close Calendar</button>
+    </div>
+  </div>
+
+  <script>
+    /* ---------------------------
+       Storage model:
+       localStorage.users = {
+         username1: { password: "...", expenses: [{date:"2025-11-11", amount: 200}, ...] },
+         username2: ...
+       }
+       session: localStorage.currentUser = "username1"
+       Dates saved as YYYY-MM-DD strings.
+       --------------------------- */
+
+    const currentUser = localStorage.getItem('currentUser');
+    if (!currentUser) {
+      // no session, return to login
+      location.href = 'login.html';
+    }
+
+    document.getElementById('welcome').textContent = 'Welcome, ' + currentUser + '!';
+
+    // load users object
+    let users = JSON.parse(localStorage.getItem('users') || '{}');
+    // ensure current user exists
+    if (!users[currentUser]) users[currentUser] = { password: '', expenses: [] };
+
+    // use this user's array
+    let expenses = users[currentUser].expenses || [];
+
+    // helper to persist
+    function persist() {
+      users[currentUser].expenses = expenses;
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+
+    // add/update expense for today's date
+    function addExpense() {
+      const input = document.getElementById('expense');
+      const v = parseFloat(input.value);
+      if (isNaN(v) || v <= 0) return; // silent ignore per your request
+
+      const todayISO = (new Date()).toISOString().split('T')[0]; // YYYY-MM-DD
+      const existing = expenses.find(e => e.date === todayISO);
+      if (existing) existing.amount = v;
+      else expenses.push({ date: todayISO, amount: v });
+
+      persist();
+      input.value = '';
+      updateStats();
+      filterByMonth();
+      renderCalendar();
+    }
+
+    // statistics
+    function updateStats() {
+      const daysCount = expenses.length;
+      const total = expenses.reduce((s, e) => s + e.amount, 0);
+      const avg = daysCount ? (total / daysCount).toFixed(2) : 0;
+      const todayISO = (new Date()).toISOString().split('T')[0];
+      const todayExpense = (expenses.find(e => e.date === todayISO)?.amount) || 0;
+
+      document.getElementById('daysCount').textContent = daysCount;
+      document.getElementById('totalExpense').textContent = total.toFixed(2);
+      document.getElementById('avgExpense').textContent = avg;
+      document.getElementById('todayExpense').textContent = todayExpense.toFixed(2);
+
+      const alertEl = document.getElementById('alertMessage');
+      if (avg > 0 && todayExpense > 2 * avg) alertEl.textContent = '⚠ Unusual spending detected today!';
+      else alertEl.textContent = '';
+    }
+
+    // month filter & summary
+    function filterByMonth() {
+      const selectedMonth = parseInt(document.getElementById('monthSelect').value, 10);
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const filtered = expenses.filter(e => (new Date(e.date)).getMonth() === selectedMonth);
+      const total = filtered.reduce((s, e) => s + e.amount, 0);
+      const avg = filtered.length ? (total / filtered.length).toFixed(2) : 0;
+
+      document.getElementById('monthSummary').style.display = 'block';
+      document.getElementById('monthName').textContent = monthNames[selectedMonth];
+      document.getElementById('mth_name').textContent = monthNames[selectedMonth];
+      document.getElementById('m_name').textContent = monthNames[selectedMonth];
+      document.getElementById('mt_name').textContent = monthNames[selectedMonth];
+      document.getElementById('monthTotal').textContent = total.toFixed(2);
+      document.getElementById('monthAvg').textContent = avg;
+
+      renderCalendar();
+    }
+
+    // calendar rendering (uses ISO dates)
+    function renderCalendar() {
+      const selectedMonth = parseInt(document.getElementById('monthSelect').value, 10);
+      const year = (new Date()).getFullYear();
+      const daysInMonth = new Date(year, selectedMonth + 1, 0).getDate();
+
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      dayNames.forEach(dn => {
+        const el = document.createElement('div');
+        el.className = 'day-name';
+        el.textContent = dn;
+        grid.appendChild(el);
+      });
+
+      const firstDay = new Date(year, selectedMonth, 1).getDay();
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'day-box';
+        grid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = new Date(year, selectedMonth, day).toISOString().split('T')[0];
+        const entry = expenses.find(e => e.date === iso);
+        let boxClass = 'neutral', icon = '';
+        if (entry) {
+          if (entry.amount > 500) { boxClass = 'red'; icon = '🫣'; }
+          else if (entry.amount < 250) { boxClass = 'green'; icon = '👌'; }
+        }
+
+        const div = document.createElement('div');
+        div.className = 'day-box ' + boxClass;
+        div.innerHTML = `<div>${day}</div><div>${entry ? '₹' + entry.amount + ' ' + icon : '-'}</div>`;
+        grid.appendChild(div);
+      }
+    }
+
+    // show/hide month summary
+    function resultbox() {
+      const res = document.getElementById('results');
+      res.style.display = (res.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // show/hide calendar (and render when opening)
+    function toggleCalendar() {
+      const sec = document.getElementById('calendarSection');
+      const isHidden = sec.style.display !== 'block';
+      sec.style.display = isHidden ? 'block' : 'none';
+      if (isHidden) renderCalendar();
+    }
+
+    function logout() {
+      localStorage.removeItem('currentUser');
+      location.href = 'login.html';
+    }
+
+    // initialize
+    window.onload = function () {
+      // set month select to current month
+      document.getElementById('monthSelect').value = (new Date()).getMonth();
+      updateStats();
+      filterByMonth();
+      document.getElementById('monthSummary').style.display = 'none';
+    };
+    //localStorage.clear()
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register - Expense Tracker</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef2ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0
+    }
+
+    .box {
+      background: #fff;
+      padding: 28px;
+      border-radius: 10px;
+      width: 340px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+      text-align: center
+    }
+
+    input,
+    button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px
+    }
+
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: 0;
+      cursor: pointer;
+      font-weight: 600
+    }
+
+    .msg {
+      height: 20px;
+      margin-top: 8px;
+      font-weight: 600
+    }
+
+    a {
+      color: #2563eb;
+      text-decoration: none;
+      display: block;
+      margin-top: 10px
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h2>Create account</h2>
+    <input id="username" placeholder="Username" autocomplete="off" />
+    <input id="password" type="password" placeholder="Password" autocomplete="new-password" />
+    <button id="btnRegister">Register</button>
+    <div id="message" class="msg"></div>
+    <a href="login.html">Already have an account? Login</a>
+  </div>
+
+  <script>
+    const msgEl = document.getElementById('message');
+    document.getElementById('btnRegister').onclick = () => {
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      msgEl.textContent = '';
+      if (!u || !p) { msgEl.textContent = 'Fill both fields'; msgEl.style.color = 'red'; return; }
+
+      const users = JSON.parse(localStorage.getItem('users') || '{}');
+      if (users[u]) { msgEl.textContent = 'Username taken'; msgEl.style.color = 'red'; return; }
+
+      users[u] = { password: p, expenses: [] };
+      localStorage.setItem('users', JSON.stringify(users));
+      msgEl.textContent = 'Account created — please login';
+      msgEl.style.color = 'green';
+      // don't auto redirect; let user click Login
+    };
+  </script>
+</body>
+
+</html>
